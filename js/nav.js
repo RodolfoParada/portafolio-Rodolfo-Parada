@@ -12,7 +12,7 @@ class Navegacion extends HTMLElement {
 
       <nav class="site-navbar" aria-label="Navegación principal">
         <div class="nav-inner">
-          <a class="site-brand" href="/" data-link aria-label="Rodolfo Parada, inicio">
+          <a class="site-brand" href="#/" data-link aria-label="Rodolfo Parada, inicio">
             <span class="brand-mark" aria-hidden="true">
               <svg viewBox="0 0 32 32">
                 <path d="m11 9-7 7 7 7M21 9l7 7-7 7M19 5l-6 22"/>

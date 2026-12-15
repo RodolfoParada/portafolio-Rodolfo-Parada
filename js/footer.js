@@ -38,7 +38,7 @@ class Footer extends HTMLElement {
         </div>
       </footer>
     `;
-    revelarCuandoEstilo(this, this.shadowRoot);
+    revelarCuandoEstilo(this, this.shadowRoot, true);
   }
 }
 
