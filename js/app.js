@@ -12,6 +12,45 @@ async function fetchView(name) {
     return res.text();
 }
 
+// Al recargar (F5 o Ctrl+Shift+R) se mantiene la posición de desplazamiento
+const restaurandoScroll = performance.getEntriesByType('navigation')[0]?.type === 'reload';
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+window.addEventListener('pagehide', () => sessionStorage.setItem('scroll-y', String(window.scrollY)));
+
+// Se aplica una sola vez, cuando la vista ya está en el DOM. Mientras tanto la página está oculta
+// (clase "restaurando" en <html>), así que no se ve el salto desde arriba.
+let scrollRestaurado = false;
+function restaurarScroll() {
+    if (scrollRestaurado) return;
+    const y = Number(sessionStorage.getItem('scroll-y') || 0);
+    let intentos = 0;
+    const terminar = () => {
+        scrollRestaurado = true;
+        document.documentElement.classList.remove('restaurando');
+    };
+    const intentar = () => {
+        // behavior 'instant' evita la animación suave del CSS, que los reintentos cortarían
+        window.scrollTo({ top: y, behavior: 'instant' });
+        if (Math.abs(window.scrollY - y) <= 2 || intentos++ >= 40) return terminar();
+        setTimeout(intentar, 50);
+    };
+    intentar();
+}
+
+// Muestra la página cuando la vista está pintada y la barra y el pie tienen sus estilos
+function mostrarCuandoListo() {
+    const listo = () => {
+        const nav = document.querySelector('mi-navegacion');
+        const pie = document.querySelector('mi-footer');
+        if (nav?.classList.contains('is-ready') && pie?.classList.contains('is-ready')) {
+            document.documentElement.classList.add('app-ready');
+        } else {
+            requestAnimationFrame(listo);
+        }
+    };
+    listo();
+}
+
 // Función para cargar una vista de la carpeta /views (el inicio se reutiliza sin volver a pedirlo)
 async function loadView(name) {
     try {
@@ -21,10 +60,15 @@ async function loadView(name) {
             currentView = name;
         }
 
-        document.body.classList.toggle('long-content-view', name === 'index' || name === 'proyectos');
+        document.body.classList.toggle('long-content-view', ['index', 'experiencia', 'formacion', 'proyectos'].includes(name));
 
-        // Al cambiar de vista, subimos al inicio de la página [cite: 836]
-        window.scrollTo(0, 0);
+        // La vista ya está pintada: se muestran la barra y el pie, y el fondo lo decide el CSS del tema
+        document.body.style.backgroundColor = '';
+        mostrarCuandoListo();
+
+        // Al cambiar de vista, subimos al inicio de la página; al recargar se conserva la posición
+        if (restaurandoScroll) restaurarScroll();
+        else window.scrollTo(0, 0);
 
         // Si la vista es proyectos, inicializamos su lógica específica
         if (replaced && name === 'proyectos') {
@@ -43,6 +87,8 @@ async function loadView(name) {
         console.error("Error cargando vista:", error);
         appContainer.innerHTML = "<h1>404</h1><p>Página no encontrada.</p>";
         currentView = null;
+        document.body.style.backgroundColor = '';
+        mostrarCuandoListo();
     }
 }
 

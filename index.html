@@ -4,17 +4,42 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rodolfo Parada - Portfolio</title>
+    <link rel="icon" type="image/png" href="assets/images/favicon.png">
     <script>
         // Color de fondo del documento antes de cargar el CSS, para que la primera pintura coincida con el tema guardado
-        document.documentElement.style.backgroundColor = localStorage.getItem('modo-oscuro') === 'true' ? '#000' : '#f7f9fc';
+        // El fondo inicial coincide con el de la vista que se va a mostrar, para que no cambie al pintarla
+        (function () {
+            var ruta = (location.hash.match(/^#\/([a-z]+)/) || [])[1] || '';
+            var oscuro = localStorage.getItem('modo-oscuro') === 'true';
+            var fondo = oscuro
+                ? (ruta === 'experiencia' || ruta === 'formacion' ? '#17191f' : ruta === 'proyectos' ? '#11151c' : '#000')
+                : (ruta === 'proyectos' ? '#95AEE9' : '#f7f9fc');
+            document.documentElement.style.backgroundColor = fondo;
+            document.documentElement.style.setProperty('--fondo-inicial', fondo);
+            // Recarga desde una posición guardada: la página se oculta hasta colocar el desplazamiento
+            var recarga = (performance.getEntriesByType('navigation')[0] || {}).type === 'reload';
+            if (recarga && Number(sessionStorage.getItem('scroll-y') || 0) > 0) {
+                document.documentElement.classList.add('restaurando');
+                setTimeout(function () { document.documentElement.classList.remove('restaurando'); }, 2500);
+            }
+            // Respaldo: si la vista no termina de cargar, se muestran la barra y el pie igualmente
+            setTimeout(function () { document.documentElement.classList.add('app-ready'); }, 3000);
+        })();
     </script>
     <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet"/>
-    <style>mi-navegacion:not(.is-ready), mi-footer:not(.is-ready) { visibility: hidden; }</style>
+    <style>
+        mi-navegacion:not(.is-ready), mi-footer:not(.is-ready) { visibility: hidden; }
+        /* Toda la página se muestra en un solo instante, cuando la vista, la barra y el pie están listos */
+        html:not(.app-ready) body { visibility: hidden; }
+        /* Hasta que la vista esté pintada, el fondo del body es el inicial (vence a la regla .dark-mode del tema) */
+        html:not(.app-ready) body { background-color: var(--fondo-inicial) !important; }
+        html.restaurando body { visibility: hidden; }
+    </style>
     <link rel="stylesheet" href="css/dark-mode.css">
     <link rel="stylesheet" href="css/index.css?v=20261008k">
     <link rel="stylesheet" href="css/experiencia.css?v=20261008b">
     <link rel="stylesheet" href="css/formacion.css?v=20261008b">
-    <link rel="stylesheet" href="css/proyectos.css?v=20261008l">
+    <link rel="stylesheet" href="css/proyectos.css?v=20261215a">
 </head>
 <body>
     <script>
@@ -173,7 +198,7 @@
 
     <script src="js/revelar.js?v=20261215b" defer></script>
     <script src="js/dark-mode.js?v=20261215a" defer></script>
-    <script src="js/nav.js?v=20261008e" defer></script>
+    <script src="js/nav.js?v=20261215b" defer></script>
     <script src="js/footer.js?v=20261008d" defer></script>
     <script src="js/popover.js" defer></script>
     <script src="js/acordeon.js" defer></script>
@@ -192,6 +217,6 @@
     <script src="js/proyectoUX.js" defer></script>
     <script src="js/proyectoMini.js" defer></script>
 
-    <script src="./js/app.js?v=20261008i" type="module"></script>
+    <script src="./js/app.js?v=20261215c" type="module"></script>
 </body>
 </html>

@@ -7,7 +7,7 @@ class Navegacion extends HTMLElement {
   connectedCallback() {
     this.shadowRoot.innerHTML = `
       <link rel="stylesheet" href="assets/vendor/bootstrap/css/bootstrap.min.css">
-      <link rel="stylesheet" href="./css/nav.css?v=20261008e"/>
+      <link rel="stylesheet" href="./css/nav.css?v=20261215c"/>
       <link rel="stylesheet" href="./css/dark-mode.css?v=20261008c"/>
 
       <nav class="site-navbar" aria-label="Navegación principal">
@@ -25,6 +25,9 @@ class Navegacion extends HTMLElement {
           </a>
 
           <div class="nav-menu" id="menu">
+            <button class="menu-close" id="btn-cerrar" type="button" aria-label="Cerrar menú">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+            </button>
             <ul class="nav-links">
               <li><a class="nav-link" href="#/" data-link>Sobre mí</a></li>
               <li><a class="nav-link" href="#/experiencia" data-link>Experiencia</a></li>
@@ -55,6 +58,7 @@ class Navegacion extends HTMLElement {
             </button>
           </div>
         </div>
+        <div class="menu-backdrop" id="fondo"></div>
       </nav>
     `;
     revelarCuandoEstilo(this, this.shadowRoot);
@@ -66,20 +70,30 @@ class Navegacion extends HTMLElement {
     window.addEventListener("hashchange", this.routeChangeHandler);
     this.updateActiveLink();
 
-    toggleBtn.addEventListener("click", () => {
-      const isOpen = menu.classList.toggle("is-open");
-      toggleBtn.setAttribute("aria-expanded", String(isOpen));
-      toggleBtn.setAttribute("aria-label", isOpen ? "Cerrar menú" : "Abrir menú");
-    });
+    const fondo = this.shadowRoot.getElementById("fondo");
+    const abrir = () => {
+      menu.classList.add("is-open");
+      fondo.classList.add("is-open");
+      toggleBtn.setAttribute("aria-expanded", "true");
+      toggleBtn.setAttribute("aria-label", "Cerrar menú");
+    };
+    const cerrar = () => {
+      menu.classList.remove("is-open");
+      fondo.classList.remove("is-open");
+      toggleBtn.setAttribute("aria-expanded", "false");
+      toggleBtn.setAttribute("aria-label", "Abrir menú");
+    };
+    toggleBtn.addEventListener("click", () => (menu.classList.contains("is-open") ? cerrar() : abrir()));
+    this.shadowRoot.getElementById("btn-cerrar").addEventListener("click", cerrar);
+    fondo.addEventListener("click", cerrar);
 
     this.shadowRoot.querySelectorAll("[data-link]").forEach((link) => {
       link.addEventListener("click", async (event) => {
         event.preventDefault();
+        this.marcarActivo(link.getAttribute("href"));
         const { router } = await import("./router.js");
         router.navigate(link.getAttribute("href"));
-        menu.classList.remove("is-open");
-        toggleBtn.setAttribute("aria-expanded", "false");
-        toggleBtn.setAttribute("aria-label", "Abrir menú");
+        cerrar();
       });
     });
   }
@@ -94,8 +108,12 @@ class Navegacion extends HTMLElement {
     const links = this.shadowRoot.querySelectorAll(".nav-link");
     const currentRoute = window.location.hash || "#/";
     const hasMatchingRoute = [...links].some((link) => link.getAttribute("href") === currentRoute);
-    const activeRoute = hasMatchingRoute ? currentRoute : "#/";
+    this.marcarActivo(hasMatchingRoute ? currentRoute : "#/");
+  }
 
+  // Marca la pestaña de la ruta indicada; se llama también al hacer clic, antes de cambiar el hash
+  marcarActivo(activeRoute) {
+    const links = this.shadowRoot.querySelectorAll(".nav-link");
     links.forEach((link) => {
       const isActive = link.getAttribute("href") === activeRoute;
       link.classList.toggle("active", isActive);

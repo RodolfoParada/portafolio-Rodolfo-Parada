@@ -1,5 +1,9 @@
-body:has(.projects-page) {
+body:not(.dark-mode):has(.projects-page) {
   background-color: #95AEE9 !important;
+}
+
+body.dark-mode:has(.projects-page) {
+  background-color: #11151c !important;
 }
 
 .proyectos {
