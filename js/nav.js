@@ -6,7 +6,7 @@ class Navegacion extends HTMLElement {
 
   connectedCallback() {
     this.shadowRoot.innerHTML = `
-      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+      <link rel="stylesheet" href="assets/vendor/bootstrap/css/bootstrap.min.css">
       <link rel="stylesheet" href="./css/nav.css?v=20261008e"/>
       <link rel="stylesheet" href="./css/dark-mode.css?v=20261008c"/>
 
@@ -57,6 +57,7 @@ class Navegacion extends HTMLElement {
         </div>
       </nav>
     `;
+    revelarCuandoEstilo(this, this.shadowRoot);
 
     const toggleBtn = this.shadowRoot.getElementById("btn-toggle");
     const menu = this.shadowRoot.getElementById("menu");

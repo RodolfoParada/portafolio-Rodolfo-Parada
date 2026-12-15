@@ -16,7 +16,7 @@ class Acordeon extends HTMLElement {
 
     this.innerHTML = `
       <link rel="stylesheet" href="css/index.css"/>
-      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet"/>
+      <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet"/>
       <div class="container mt-4">
         <div class="row">
           <!-- Acordeón al lado izquierdo -->
