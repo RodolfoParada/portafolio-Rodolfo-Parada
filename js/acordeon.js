@@ -33,7 +33,7 @@ class Acordeon extends HTMLElement {
                       aria-controls="${uniqueId}-content-${index}"
                     >
                       <span class="fw-bold">${item.titulo}</span>
-                      <img src="/assets/iconos/punta-flecha.png" class="punta-flecha" alt="">
+                      <img src="assets/iconos/punta-flecha.png" class="punta-flecha" alt="">
                     </button>
                   </h2>
                 </div>
