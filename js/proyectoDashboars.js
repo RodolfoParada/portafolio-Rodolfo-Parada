@@ -2,16 +2,17 @@ class proyectoDashboards extends HTMLElement {
   connectedCallback() {
     const proyectos = [
       {
-        titulo: "Clon Ejemplo Dashboard 1",
-        descripcion: "Aplicación que simula la interfaz de Netflix con HTML, CSS y JS.",
-        lenguaje: "HTML, CSS, JS",
-        texto:"texto para elementos usados en el proyecto",
+        titulo: "Sentimiento Social",
+        descripcion: "Aplicación web que clasifica publicaciones de redes sociales como positivas, neutras o negativas, con indicadores, alertas y exportación a CSV. Todo el análisis se ejecuta en el navegador.",
+        lenguaje: "HTML, CSS, JS, IA",
+        texto:"tecnologias utilizadas",
         video: "https://tu-video-twitter.com",
-        codigo: "https://github.com/tuusuario/clon-twitter",
+        codigo: "https://github.com/RodolfoParada/SentimientoSocial",
+        vista: "https://rodolfoparada.github.io/SentimientoSocial/",
         imagenes: [
-         "assets/Mantenimiento/Mantenimiento.png",
-         "assets/Mantenimiento/Mantenimiento.png",
-         "assets/Mantenimiento/Mantenimiento.png",
+         "assets/dashboards/sentimientosocial/sentimientosocial1.png",
+         "assets/dashboards/sentimientosocial/sentimientosocial2.png",
+         "assets/dashboards/sentimientosocial/sentimientosocial3.png",
         ]
       },
       {

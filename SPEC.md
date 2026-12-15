@@ -64,10 +64,10 @@ antes de cambiar el comportamiento.
   de Sobre mí.
 - Los datos de cada acordeón de Experiencia y Formación son propios de esas
   pestañas; el contenedor de acordeón no lo es.
-- La banda de 15 pestañas, sus flechas de desplazamiento y los 15 elementos
+- La banda de 13 pestañas, sus flechas de desplazamiento y los 13 elementos
   `<proyecto-…>` sólo pertenecen a Proyectos.
 - Cada elemento de proyecto aporta su propia colección de fichas, un subtítulo
-  de categoría o un estado vacío. No se deben considerar las 15 categorías
+  de categoría o un estado vacío. No se deben considerar las 13 categorías
   como componentes reutilizables entre sí en cuanto a contenido.
 - Los logos, imágenes y textos de cada proyecto/formación/experiencia son
   contenido único, aunque se dibujen con los componentes compartidos.
@@ -163,23 +163,21 @@ antes de cambiar el comportamiento.
 
 | Orden | Pestaña / `data-categoria` | Custom element / fuente | Fichas | Con datos concretos |
 | ---: | --- | --- | ---: | ---: |
-| 1 | Clones / `clones` | `<proyecto-clones>` / `proyectoClones.js` | 9 | 1 |
-| 2 | CRUD / `crud` | `<proyecto-crud>` / `proyectoCrud.js` | 9 | 2 |
-| 3 | Backend/API / `backend` | `<proyecto-backend>` / `proyectoBackend.js` | 9 | 0 |
-| 4 | Frontend / `frontend` | `<proyecto-frontend>` / `proyectoFrontend.js` | 9 | 3 |
-| 5 | Full Stack / `fullstack` | `<proyecto-fullstack>` / `proyectoFullStack.js` | 9 | 0 |
-| 6 | Lógica / `logica` | `<proyecto-logica>` / `proyectoLogica.js` | 9 | 0 |
-| 7 | Mini Proyectos / `mini` | `<proyecto-mini>` / `proyectoMini.js` | 10 | 5 |
-| 8 | Juegos / `juegos` | `<proyecto-juegos>` / `proyectoJuegos.js` | 9 | 1 |
-| 9 | Portafolio UX / `ux` | `<proyecto-ux>` / `proyectoUX.js` | 9 | 1 |
-| 10 | E-Commerce / `ecommerce` | `<proyecto-ecommerce>` / `proyectoEcommerce.js` | 9 | 1 |
-| 11 | Sistemas Empresariales / `empresarial` | `<proyecto-empresarial>` / `proyectoEmpresariales.js` | 9 | 0 |
-| 12 | Seguridad / `seguridad` | `<proyecto-seguridad>` / `proyectoSeguridad.js` | 9 | 0 |
-| 13 | Dashboards / `dashboard` | `<proyecto-dashboard>` / `proyectoDashboars.js` | 9 | 0 |
-| 14 | IA / `ia` | `<proyecto-ia>` / `proyectoIa.js` | 9 | 0 |
-| 15 | WordPress / `wordpress` | `<proyecto-wordpress>` / estado vacío | 0 | 0 |
+| 1 | CRUD / `crud` | `<proyecto-crud>` / `proyectoCrud.js` | 9 | 2 |
+| 2 | Backend/API / `backend` | `<proyecto-backend>` / `proyectoBackend.js` | 9 | 0 |
+| 3 | Frontend / `frontend` | `<proyecto-frontend>` / `proyectoFrontend.js` | 9 | 3 |
+| 4 | Full Stack / `fullstack` | `<proyecto-fullstack>` / `proyectoFullStack.js` | 9 | 0 |
+| 5 | Lógica / `logica` | `<proyecto-logica>` / `proyectoLogica.js` | 9 | 0 |
+| 6 | Mini Proyectos / `mini` | `<proyecto-mini>` / `proyectoMini.js` | 10 | 5 |
+| 7 | Juegos / `juegos` | `<proyecto-juegos>` / `proyectoJuegos.js` | 9 | 1 |
+| 8 | Portafolio UX / `ux` | `<proyecto-ux>` / `proyectoUX.js` | 9 | 1 |
+| 9 | E-Commerce / `ecommerce` | `<proyecto-ecommerce>` / `proyectoEcommerce.js` | 9 | 1 |
+| 10 | Sistemas Empresariales / `empresarial` | `<proyecto-empresarial>` / `proyectoEmpresariales.js` | 9 | 0 |
+| 11 | Seguridad / `seguridad` | `<proyecto-seguridad>` / `proyectoSeguridad.js` | 9 | 0 |
+| 12 | Dashboards / `dashboard` | `<proyecto-dashboard>` / `proyectoDashboars.js` | 9 | 0 |
+| 13 | WordPress / `wordpress` | `<proyecto-wordpress>` / estado vacío | 0 | 0 |
 
-- Clones se selecciona inicialmente. Sólo se muestra el custom element cuyo
+- CRUD se selecciona inicialmente. Sólo se muestra el custom element cuyo
   nombre coincide con `proyecto-${data-categoria}`; los demás se ocultan.
 - La banda se mantiene en una línea, oculta la barra de scroll y usa flechas
   izquierda/derecha para desplazarla 150 px con animación suave. El estilo
@@ -187,10 +185,9 @@ antes de cambiar el comportamiento.
 - La categoría elegida se conserva como `proyectos-categoria` en
   `localStorage`. Al cambiar de categoría, el código reinicia los carruseles de
   la categoría visible al índice 0 tras 50 ms.
-- El encabezado de cada categoría aclara su propósito (clones de sitios;
-  CRUD; APIs backend; consumo de APIs e interfaz frontend; aplicaciones full
+- El encabezado de cada categoría aclara su propósito (CRUD; APIs backend; consumo de APIs e interfaz frontend; aplicaciones full
   stack; experimentos de lógica; juegos; UX/investigación; e-commerce;
-  sistemas empresariales; seguridad; dashboards; IA). El encabezado no
+  sistemas empresariales; seguridad; dashboards). El encabezado no
   sustituye la descripción de las fichas y varios encabezados son aspiracionales
   frente a las fichas de ejemplo descritas más abajo.
 
@@ -235,13 +232,12 @@ ampliar la pestaña:
 
 ### Inventario de proyectos con contenido concreto
 
-Las siguientes 14 fichas contienen contenido identificable, capturas propias y
+Las siguientes 13 fichas contienen contenido identificable, capturas propias y
 al menos referencias a demostración/código; se debe conservar su relación con
 su categoría:
 
 | Categoría | Ficha y contenido | Capturas y enlaces |
 | --- | --- | --- |
-| Clones | **Clon Ministerio de Minería**. Réplica de la interfaz del Ministerio de Minería de Chile, basada en el primer semestre de 2025. HTML, CSS y JavaScript. | 9 capturas en `assets/clones/ministerioMineria/`; video de YouTube, repositorio `RodolfoParada/clones-paginas-web` y demo GitHub Pages. |
 | CRUD | **SISTEMA CRUD POKEAPI CON VUE**. CRUD en memoria que consulta PokéAPI con Vue.js. | 3 capturas `assets/proyectoCRUD/crudPokemon/`; video, repositorio `RodolfoParada/CRUD-Pokeapi-Vue` y demo GitHub Pages. |
 | CRUD | **SISTEMA DE ORDENES CRUD CON LOCALSTORAGE**. Aplicación HTML/CSS/JS de órdenes de compra con LocalStorage. | 1 captura `assets/proyectoCRUD/productoCrud/crud-producto.png`; video, repositorio `RodolfoParada/producto-js` y demo GitHub Pages. |
 | Frontend | **pokeapi-v1-javascript**. Consulta/listado, filtros, detalle, paginación, modo oscuro, estado local, lazy loading y worker Pokémon. HTML, CSS y JS. | 6 capturas `assets/frontend/pokemon/`; video, repositorio `RodolfoParada/pokeapi-v1` y demo GitHub Pages. |
@@ -258,14 +254,13 @@ su categoría:
 
 ### Fichas de ejemplo pendientes de contenido real
 
-Las 113 fichas restantes son plantillas/datos de ejemplo. La regla al completar
+Las 96 fichas restantes son plantillas/datos de ejemplo. La regla al completar
 la cartera es reemplazar título, descripción, tecnologías, enlaces e imágenes
 con datos verificables del proyecto; no presentar enlaces ficticios como
 trabajos publicados.
 
 | Categoría | Títulos declarados sin proyecto concreto | Cantidad |
 | --- | --- | ---: |
-| Clones | `Clon Ejemplo Clones 2`–`Clon Ejemplo Clones 9` | 8 |
 | CRUD | `PROYECTO CRUD 3`–`PROYECTO CRUD 9` | 7 |
 | Backend/API | `Clon Ejemplo Netflix 1`, `Clon Ejemplo Spotify 2`, `Clon Ejemplo Twitter 3`, `Clon Ejemplo Netflix 4`, `Clon Ejemplo Spotify 5`, `Clon Ejemplo Twitter 6`, `Clon Ejemplo Netflix 7`, `Clon Ejemplo Spotify 8`, `Clon Ejemplo Twitter 9` | 9 |
 | Frontend | `Clon Ejemplo  Frontend 4`–`Clon Ejemplo  Frontend 9` (dos espacios entre «Ejemplo» y «Frontend») | 6 |
@@ -278,7 +273,6 @@ trabajos publicados.
 | Sistemas Empresariales | `Clon Ejemplo Sistema Empresarial 1`–`Clon Ejemplo Sistema Empresarial 9` | 9 |
 | Seguridad | `Clon Ejemplo Seguridad 1`–`Clon Ejemplo Seguridad 9` | 9 |
 | Dashboards | `Clon Ejemplo Dashboard 1`–`Clon Ejemplo Dashboard 9` | 9 |
-| IA | `Clon Ejemplo Proyecto IA 1`–`Clon Ejemplo Proyecto IA 9` | 9 |
 
 En general, estas fichas repiten descripciones de Netflix/Spotify/Twitter, la
 tecnología genérica `HTML, CSS, JS`, tres veces la imagen de mantenimiento y

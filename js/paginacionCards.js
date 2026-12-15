@@ -1,9 +1,7 @@
 const CATEGORY_LABELS = {
-  clones: 'Clones',
   crud: 'CRUD',
   ecommerce: 'E-Commerce',
   dashboard: 'Dashboards',
-  ia: 'Inteligencia artificial',
   backend: 'Backend / API',
   frontend: 'Frontend',
   logica: 'Lógica',
@@ -129,17 +127,16 @@ class PaginacionCards extends HTMLElement {
         ? project.lenguaje.split(',').map((technology) => technology.trim()).filter(Boolean)
         : [];
     const carouselId = `carousel-${category || 'projects'}-${projectIndex}`;
-    const categoryText = category === 'clones' && projectIndex === 0 ? 'Proyecto destacado' : categoryLabel;
+    const categoryText = categoryLabel;
     const projectNote = typeof project.texto === 'string' ? project.texto.trim() : '';
     const videoLink = typeof project.video === 'string' ? project.video.trim() : '';
     const codeLink = typeof project.codigo === 'string' ? project.codigo.trim() : '';
     const projectLink = typeof project.vista === 'string' ? project.vista.trim() : '';
     const behanceLink = typeof project.behance === 'string' ? project.behance.trim() : '';
-    const isFeatured = category === 'clones' && projectIndex === 0;
     const technologyLabels = technologies.map((technology) => technology.toUpperCase() === 'JS' ? 'JavaScript' : technology);
 
     return `
-      <article class="project-showcase-card proyecto-card ${isFeatured ? 'is-featured' : ''}">
+      <article class="project-showcase-card proyecto-card">
         <div class="project-showcase-details">
           <p class="project-category-label">${categoryText}</p>
           <h3>${project.titulo}</h3>
