@@ -7,7 +7,7 @@ const homeHtml = window.__homeHtml ?? appContainer.innerHTML;
 let currentView = appContainer.querySelector('.about-page') ? 'index' : null;
 
 async function fetchView(name) {
-    const res = await fetch(`views/${name}.html?v=20261008m`);
+    const res = await fetch(`views/${name}.html?v=20261215c`);
     if (!res.ok) throw new Error("No se pudo cargar la vista");
     return res.text();
 }
