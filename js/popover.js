@@ -14,7 +14,7 @@ class popover extends HTMLElement {
     const popoverClass = `custom-popover-${ancho.replace('%', '').replace('vw', '').replace('px', '')}`;
 
     this.innerHTML = ` 
-      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet"/>
+      <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet"/>
       <link rel="stylesheet" href="css/index.css"/>
       <style>
         .custom-popover {
@@ -52,7 +52,7 @@ class popover extends HTMLElement {
   initPopover() {
     const btn = this.querySelector("#btn-popover");
     if (btn) {
-      import("https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js")
+      import(new URL("assets/vendor/bootstrap/js/bootstrap.bundle.min.js", document.baseURI).href)
         .then(() => {
           const popover = new bootstrap.Popover(btn, {
             placement: "bottom",

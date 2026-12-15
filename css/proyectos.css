@@ -1,5 +1,5 @@
-body {
-  background-color: #95AEE9 !important;;
+body:has(.projects-page) {
+  background-color: #95AEE9 !important;
 }
 
 .proyectos {

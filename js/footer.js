@@ -12,7 +12,7 @@ class Footer extends HTMLElement {
       <link rel="stylesheet" href="css/dark-mode.css?v=20261008b">
       <footer class="footer" aria-label="Información de contacto">
         <div class="footer__identity">
-          <img class="footer__portrait" src="assets/images/rodolfo3.png" alt="Rodolfo Parada González">
+          <img class="footer__portrait" src="assets/images/rodolfo4.jpeg" alt="Rodolfo Parada González">
           <div class="footer__bio">
             <strong class="footer__name">Rodolfo Parada González</strong>
             <span class="footer__tagline">Desarrollo, diseño y visión de negocio.</span>
@@ -38,6 +38,7 @@ class Footer extends HTMLElement {
         </div>
       </footer>
     `;
+    revelarCuandoEstilo(this, this.shadowRoot);
   }
 }
 

@@ -1,35 +1,48 @@
 import { router } from './router.js';
 
-// Función para cargar el HTML de la carpeta /views
+// Sobre mí viene en el HTML inicial, así no hay un hueco vacío al cargar.
+// Si el enlace inicial era a otra vista, index.html guarda aquí el inicio para poder volver a él.
+const appContainer = document.getElementById('app-container');
+const homeHtml = window.__homeHtml ?? appContainer.innerHTML;
+let currentView = appContainer.querySelector('.about-page') ? 'index' : null;
+
+async function fetchView(name) {
+    const res = await fetch(`views/${name}.html?v=20261008m`);
+    if (!res.ok) throw new Error("No se pudo cargar la vista");
+    return res.text();
+}
+
+// Función para cargar una vista de la carpeta /views (el inicio se reutiliza sin volver a pedirlo)
 async function loadView(name) {
     try {
-        const res = await fetch(`views/${name}.html?v=20261008m`);
-        if (!res.ok) throw new Error("No se pudo cargar la vista");
-        const html = await res.text();
+        const replaced = name !== currentView;
+        if (replaced) {
+            appContainer.innerHTML = name === 'index' ? homeHtml : await fetchView(name);
+            currentView = name;
+        }
 
-        const container = document.getElementById('app-container');
-        container.innerHTML = html;
         document.body.classList.toggle('long-content-view', name === 'index' || name === 'proyectos');
 
         // Al cambiar de vista, subimos al inicio de la página [cite: 836]
         window.scrollTo(0, 0);
 
         // Si la vista es proyectos, inicializamos su lógica específica
-        if (name === 'proyectos') {
+        if (replaced && name === 'proyectos') {
             initProyectosLogic();
         }
 
-        if (name === 'index') {
+        if (replaced && name === 'index') {
             initSobreMiLogic();
         }
 
-        if (name === 'formacion') {
+        if (replaced && name === 'formacion') {
             initFormacionLogic();
         }
 
     } catch (error) {
         console.error("Error cargando vista:", error);
-        document.getElementById('app-container').innerHTML = "<h1>404</h1><p>Página no encontrada.</p>";
+        appContainer.innerHTML = "<h1>404</h1><p>Página no encontrada.</p>";
+        currentView = null;
     }
 }
 
@@ -213,6 +226,9 @@ router.on('#/formacion', () => loadView('formacion'));
 router.on('#/proyectos', () => loadView('proyectos'));
 
 document.addEventListener('DOMContentLoaded', () => {
+    // El inicio ya está en pantalla: se activan sus controles una sola vez
+    if (currentView === 'index') initSobreMiLogic();
+
     // Interceptar clics en enlaces con data-link 
     document.body.addEventListener('click', (e) => {
         const link = e.target.closest('a[data-link]');

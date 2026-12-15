@@ -7,7 +7,7 @@ class ModoOscuro extends HTMLElement {
 
   connectedCallback() {
     this.innerHTML = `
-      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+      <link rel="stylesheet" href="assets/vendor/bootstrap/css/bootstrap.min.css">
     
       <button class="toggle-button"
         type="button"
@@ -42,20 +42,14 @@ class ModoOscuro extends HTMLElement {
       this.tooltipInstance.dispose();
     }
 
+    // Los colores de cada modo los define css/dark-mode.css; no se fijan por estilo en línea
     if (this.isDarkMode) {
       document.body.classList.add('dark-mode');
-      document.body.removeAttribute('style'); // limpiar estilo en línea si existía
       toggleButton.textContent = '☀️';
       toggleButton.setAttribute('title', 'Modo Claro');
       toggleButton.setAttribute('aria-label', 'Cambiar a modo claro');
     } else {
       document.body.classList.remove('dark-mode');
-      document.body.removeAttribute('style'); // limpiar estilos anteriores
-
-      // Establecer explícitamente el color de fondo del modo claro si es necesario
-      document.body.style.backgroundColor = '#95AEE9';
-      document.body.style.color = 'black';
-
       toggleButton.textContent = '🌙';
       toggleButton.setAttribute('title', 'Modo Oscuro');
       toggleButton.setAttribute('aria-label', 'Cambiar a modo oscuro');

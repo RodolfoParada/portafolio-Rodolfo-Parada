@@ -79,7 +79,7 @@ antes de cambiar el comportamiento.
 - La portada contiene el eyebrow «SOBRE MÍ», el nombre «Rodolfo Parada.» y el
   resumen «Desarrollador Full Stack Jr. · Java y JavaScript».
 - El bloque de perfil usa una cuadrícula con retrato rectangular de
-  `assets/images/rodolfo3.png` (262 × 262 px en escritorio, `object-fit: cover`,
+  `assets/images/rodolfo4.jpeg` (262 × 262 px en escritorio, `object-fit: cover`,
   esquinas redondeadas) a la izquierda y el texto a la derecha. En móvil las
   columnas se apilan. El texto conserva la formación en administración, UX,
   desarrollo Full Stack, Scrum y aprendizaje continuo.
