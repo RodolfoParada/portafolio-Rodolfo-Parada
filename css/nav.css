@@ -401,3 +401,130 @@
     font-size: 9px;
   }
 }
+
+/* Menú móvil: panel lateral a pantalla completa, con los colores del tema */
+.menu-close,
+.menu-backdrop {
+  display: none;
+}
+
+@media (max-width: 991px) {
+  .nav-menu {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: auto;
+    z-index: 1040;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+    box-sizing: border-box;
+    width: min(86vw, 340px);
+    height: 100vh;
+    height: 100dvh;
+    margin: 0;
+    padding: 20px 20px 24px;
+    overflow-y: auto;
+    border: 0;
+    border-radius: 0;
+    background: #fff;
+    box-shadow: -12px 0 32px rgb(23 32 51 / 18%);
+    transform: translateX(100%);
+    visibility: hidden;
+    transition: transform 240ms ease, visibility 240ms ease;
+  }
+
+  .nav-menu.is-open {
+    transform: translateX(0);
+    visibility: visible;
+  }
+
+  .menu-close {
+    display: flex;
+    align-self: flex-end;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    margin-bottom: 8px;
+    border: 1px solid #dce2eb;
+    border-radius: 12px;
+    background: #fff;
+    color: #394476;
+    cursor: pointer;
+  }
+
+  .menu-close svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+
+  .menu-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 1035;
+    background: rgb(0 0 0 / 45%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 240ms ease;
+  }
+
+  .menu-backdrop.is-open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .nav-links {
+    gap: 6px;
+    margin-top: 12px;
+  }
+
+  .site-navbar .nav-links .nav-link {
+    padding: 16px 18px;
+    border-radius: 12px;
+    font-size: 18px;
+  }
+
+  .contact-link--mobile {
+    width: 100%;
+    min-height: 56px;
+    margin-top: auto;
+    border-color: #2162ff;
+    border-radius: 14px;
+    background: #2162ff;
+    color: #fff;
+  }
+
+  .contact-link--mobile:hover,
+  .contact-link--mobile:focus-visible {
+    background: #1a50d6;
+    color: #fff;
+  }
+
+  :host-context(body.dark-mode) .nav-menu {
+    background: #17191f;
+    box-shadow: -12px 0 32px rgb(0 0 0 / 50%);
+  }
+
+  :host-context(body.dark-mode) .menu-close {
+    border-color: #424957;
+    background: #17191f;
+    color: #f0f2f6;
+  }
+
+  :host-context(body.dark-mode) .site-navbar .nav-links .nav-link {
+    color: #aab3c2;
+  }
+
+  :host-context(body.dark-mode) .site-navbar .nav-links .nav-link.active {
+    background: #1f2a3d;
+    color: #7fa6ff;
+  }
+}

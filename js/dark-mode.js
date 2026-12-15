@@ -6,24 +6,22 @@ class ModoOscuro extends HTMLElement {
   }
 
   connectedCallback() {
+    // El estado guardado se pinta desde el primer render (sin pasar de 🌙 a ☀️ después)
+    this.isDarkMode = localStorage.getItem('modo-oscuro') === 'true';
+    const icono = this.isDarkMode ? '☀️' : '🌙';
+    const titulo = this.isDarkMode ? 'Modo Claro' : 'Modo Oscuro';
+
     this.innerHTML = `
       <link rel="stylesheet" href="assets/vendor/bootstrap/css/bootstrap.min.css">
     
       <button class="toggle-button"
         type="button"
-        aria-label="Cambiar a modo oscuro"
+        aria-label="Cambiar a ${this.isDarkMode ? 'modo claro' : 'modo oscuro'}"
         data-bs-toggle="tooltip"
-        title="Modo Oscuro">🌙</button>
+        title="${titulo}">${icono}</button>
     `;
 
     const toggleButton = this.querySelector('.toggle-button');
-
-    // Leer estado guardado en localStorage
-    const savedMode = localStorage.getItem('modo-oscuro');
-    if (savedMode === 'true') {
-      this.isDarkMode = true;
-      this.toggleDarkMode();
-    }
 
     this.tooltipInstance = new bootstrap.Tooltip(toggleButton);
 
